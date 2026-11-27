@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026. 가을 귤 주문 신청</title>
-<meta name="description" content="타이벡 농법 극조생 귤 10kg 20,000원(택배비 포함). 여러 곳으로 한 번에 주문하고 진행상황도 확인하세요.">
+<title>오소록 귤농장 귤 주문</title>
+<meta name="description" content="오소록 귤농장 조생귤 10kg 20,000원(택배비 포함). '오소록'은 '아늑하다'는 뜻의 제주 말이에요. 여러 곳으로 한 번에 주문하고 진행상황도 확인하세요.">
 <!-- 카카오톡·문자 미리보기 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="2026. 가을 귤 주문 신청">
-<meta property="og:description" content="타이벡 농법 극조생 귤 10kg · 20,000원(택배비 포함)">
+<meta property="og:title" content="오소록 귤농장 귤 주문">
+<meta property="og:description" content="조생귤 10kg · 20,000원(택배비 포함) · '오소록'은 '아늑하다'는 뜻의 제주 말이에요">
 <meta property="og:image" content="https://nibcforever.github.io/gyul/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,6 +43,8 @@
 
   .title-card{margin:-36px 16px 0;position:relative;background:var(--card);border-radius:22px;padding:22px 18px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(120,60,10,.12)}
   .title-card h1{margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:27px;line-height:1.2;white-space:nowrap}
+  .farm-note{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
+  .farm-note b{color:var(--deep2)}
   .product{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
   .product b{font-size:15px}
   .product small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
@@ -197,7 +199,10 @@
   </header>
 
   <div class="title-card">
-    <h1 id="title">2026. 가을 귤 주문 신청</h1>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1 id="title">오소록 귤농장 귤 주문</h1>
+      <p class="farm-note"><b>오소록</b>은 '아늑하다'는 뜻의 제주 말이에요.</p>
+    </div>
     <div class="product">
       <div><b id="productName">비상품 귤 10kg</b><small id="productDesc"></small></div>
       <span class="price" id="price">20,000원</span>
@@ -210,11 +215,11 @@
   <div class="info">
     <div class="info-item">
       <div class="info-ico" style="background:var(--green-soft)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11.5" r="6" stroke="#2F6B3A" stroke-width="1.7" fill="none"/><path d="M10 5.5c0-2 1.5-3 3.5-3-.5 2-1.5 3-3.5 3z" stroke="#2F6B3A" stroke-width="1.5" fill="none"/></svg></div>
-      <div><b>품종 안내</b><p>'타이벡' 농법으로 키운 '극조생' 귤이에요.</p></div>
+      <div><b>품종 안내</b><p>오소록 귤농장에서 키운 조생귤이에요.</p></div>
     </div>
     <div class="info-item">
       <div class="info-ico" style="background:#FDE3C8"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7l7-4 7 4v7l-7 4-7-4z M3 7l7 4 7-4M10 11v7" stroke="#B4410C" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div>
-      <div><b>받으시면 바로 박스를 열어주세요</b><p>일찍 수확하는 극조생 귤은 껍질이 얇아 무르거나 상하기 쉬워요. 상한 귤이 있으면 먼저 골라내고 냉장 보관하면 더 오래 신선하게 드실 수 있어요.</p></div>
+      <div><b>받으시면 바로 박스를 열어주세요</b><p>조생귤은 껍질이 얇아 무르거나 상하기 쉬워요. 상한 귤이 있으면 먼저 골라내고 냉장 보관하면 더 오래 신선하게 드실 수 있어요.</p></div>
     </div>
     <div class="info-item" id="infoBank">
       <div class="info-ico" style="background:#FFF0C2"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="11" rx="2" stroke="#7A5A00" stroke-width="1.7" fill="none"/><path d="M2.5 8.5h15M5.5 13h3" stroke="#7A5A00" stroke-width="1.7" stroke-linecap="round"/></svg></div>
