@@ -270,7 +270,7 @@
 
   <footer class="footer" id="orderFooter">
     <div class="total"><span id="totalText">1곳 · 총 1박스</span><b id="totalAmount">20,000원</b></div>
-    <button class="primary" id="submitBtn" type="button" onclick="openConfirm()">주문 신청하기</button>
+    <button class="primary" id="submitBtn" type="button" onclick="openConfirm()" disabled>정보를 불러오는 중…</button>
   </footer>
 </section>
 
@@ -432,11 +432,34 @@ document.addEventListener('DOMContentLoaded', function(){
   if (saved) { $('sName').value = saved.name || ''; $('sPhone').value = saved.phone || ''; $('lkName').value = saved.name || ''; $('lkPhone').value = saved.phone || ''; $('nName').value = saved.name || ''; $('nPhone').value = saved.phone || ''; }
   renderRecipients();
   if (INITIAL_PAGE === 'lookup') showView('lookup');
-  apiGet('init').then(applyConfig).catch(function(e){
-    $('roundBadge').textContent = '정보를 불러오지 못했어요';
-    toast(e.message || '잠시 후 다시 열어 주세요');
-  });
+  loadConfig().catch(function(){});
 });
+
+/* ---------- 주문 정보 불러오기 (서버가 늦게 깨어나도 기다렸다가 다시 시도) ---------- */
+var CFG_READY = false, cfgPromise = null;
+function loadConfig(){
+  if (CFG_READY) return Promise.resolve(CFG);
+  if (cfgPromise) return cfgPromise;
+  var tries = 0;
+  function attempt(){
+    tries++;
+    return apiGet('init').catch(function(e){
+      if (tries < 3) return new Promise(function(r){ setTimeout(r, 1500 * tries); }).then(attempt);
+      throw e;
+    });
+  }
+  cfgPromise = attempt().then(function(c){
+    applyConfig(c); CFG_READY = true; return c;
+  }).catch(function(e){
+    cfgPromise = null;
+    $('roundBadge').textContent = '정보를 불러오지 못했어요';
+    $('submitBtn').disabled = false;
+    $('submitBtn').textContent = '다시 불러오기';
+    toast(e.message || '잠시 후 다시 열어 주세요');
+    throw e;
+  });
+  return cfgPromise;
+}
 
 function applyConfig(c){
   CFG = c;
@@ -453,6 +476,7 @@ function applyConfig(c){
     $('roundBadge').textContent = cur.isLast ? '마지막 주문 접수 중' : '주문 접수 중';
     $('shipBox').innerHTML = shipBoxHtml(cur);
     $('submitBtn').disabled = false;
+    $('submitBtn').textContent = '주문 신청하기';
   } else {
     $('roundBadge').textContent = c.seasonOver ? '가을 귤 주문 마감' : '주문 마감';
     $('shipBox').innerHTML = c.seasonOver
@@ -654,6 +678,13 @@ function validate(){
 }
 
 function openConfirm(){
+  // 아직 주문 정보를 못 받았으면 받아온 뒤 이어서 진행
+  if (!CFG_READY) {
+    loading(true, '주문 정보를 불러오고 있어요');
+    loadConfig().then(function(){ loading(false); if (CFG.current) openConfirm(); })
+                .catch(function(){ loading(false); });
+    return;
+  }
   if (!CFG.current) { toast('지금은 주문 접수 기간이 아니에요'); return; }
   if (!validate()) return;
   var o = collect();
