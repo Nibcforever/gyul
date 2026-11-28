@@ -168,6 +168,8 @@
   .consent input{width:22px;height:22px;accent-color:var(--orange);margin:1px 0 0;flex-shrink:0}
   .consent b{display:block;font-size:15px;color:var(--ink)}
   .consent small{display:block;font-size:13px;line-height:1.5;color:var(--ink2);margin-top:3px}
+  .acct-notice{display:flex;align-items:flex-start;gap:6px;font-size:13px;font-weight:600;line-height:1.45;color:#8A3209;background:#FFE7CF;border-radius:10px;padding:8px 10px}
+  .acct-notice::before{content:'!';display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#C2410C;color:#fff;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
   .center-note{margin:-6px 0 0;font-size:13px;line-height:1.55;color:var(--muted);text-align:center}
 
   /* 레이어 */
@@ -223,7 +225,7 @@
     </div>
     <div class="info-item" id="infoBank">
       <div class="info-ico" style="background:#FFF0C2"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="11" rx="2" stroke="#7A5A00" stroke-width="1.7" fill="none"/><path d="M2.5 8.5h15M5.5 13h3" stroke="#7A5A00" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-      <div><b>입금하시면 예약이 확정돼요</b><p><span class="js-bank"></span> <span class="js-account"></span><br>예금주 <span class="js-holder"></span></p></div>
+      <div><b>입금하시면 예약이 확정돼요</b><p><span class="js-bank"></span> <span class="js-account"></span><br>예금주 <span class="js-holder"></span></p><p class="acct-notice js-acct-notice hidden" style="margin-top:8px"></p></div>
     </div>
   </div>
 
@@ -289,6 +291,7 @@
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M3 10.5V3.5A1 1 0 0 1 4 2.5h6.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>복사
         </button>
       </div>
+      <p class="acct-notice js-acct-notice hidden" style="margin:0"></p>
       <span class="hint" style="font-size:13px" id="doneDepositor"></span>
     </div>
     <div class="card">
@@ -444,6 +447,7 @@ function applyConfig(c){
   document.querySelectorAll('.js-bank').forEach(function(e){ e.textContent = c.bank; });
   document.querySelectorAll('.js-account').forEach(function(e){ e.textContent = c.account; });
   document.querySelectorAll('.js-holder').forEach(function(e){ e.textContent = c.holder; });
+  document.querySelectorAll('.js-acct-notice').forEach(function(e){ e.textContent = c.accountNotice || ''; e.classList.toggle('hidden', !c.accountNotice); });
   var cur = c.current;
   if (cur) {
     $('roundBadge').textContent = cur.isLast ? '마지막 주문 접수 중' : '주문 접수 중';
@@ -757,6 +761,7 @@ function statusCard(it){
   if (it.status === 'waiting') {
     box = '<div class="box w"><div class="row"><b>' + esc(CFG.bank.replace('은행', '')) + ' ' + esc(CFG.account) + '</b>' +
           '<button class="small-btn" type="button" onclick="copyAccount()">복사</button></div>' +
+          (CFG.accountNotice ? '<p class="acct-notice" style="margin:0">' + esc(CFG.accountNotice) + '</p>' : '') +
           '<small>입금하시면 예약이 확정돼요.' + (it.plan ? '<br>' + esc(it.plan) + (it.isLast ? ' 마지막 출고 예정' : ' 출고 예정') : '') + '</small></div>';
 
   } else if (it.status === 'confirmed') {
