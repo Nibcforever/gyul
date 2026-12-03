@@ -170,6 +170,11 @@
   .consent small{display:block;font-size:13px;line-height:1.5;color:var(--ink2);margin-top:3px}
   .acct-notice{display:flex;align-items:flex-start;gap:6px;font-size:13px;font-weight:600;line-height:1.45;color:#8A3209;background:#FFE7CF;border-radius:10px;padding:8px 10px}
   .acct-notice::before{content:'!';display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#C2410C;color:#fff;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
+  .notice-bar{margin:16px 16px 0;background:#FFF4D6;border:1.5px solid #F2C14E;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .notice-bar .ico{width:30px;height:30px;border-radius:50%;background:#E0A400;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .notice-bar b{display:block;font-size:15px;line-height:1.4;color:#5A3D00}
+  .notice-bar p{margin:4px 0 0;font-size:14px;line-height:1.55;color:#5A4A30}
+  .page .notice-bar{margin:0}
   .center-note{margin:-6px 0 0;font-size:13px;line-height:1.55;color:var(--muted);text-align:center}
 
   /* 레이어 */
@@ -213,6 +218,8 @@
       <span class="ship-title">출고 일정을 불러오는 중이에요</span>
     </div>
   </div>
+
+  <div id="noticeBox"></div>
 
   <div class="info">
     <div class="info-item">
@@ -470,6 +477,7 @@ function applyConfig(c){
   document.querySelectorAll('.js-bank').forEach(function(e){ e.textContent = c.bank; });
   document.querySelectorAll('.js-account').forEach(function(e){ e.textContent = c.account; });
   document.querySelectorAll('.js-holder').forEach(function(e){ e.textContent = c.holder; });
+  $('noticeBox').innerHTML = noticeHtml();
   document.querySelectorAll('.js-acct-notice').forEach(function(e){ e.textContent = c.accountNotice || ''; e.classList.toggle('hidden', !c.accountNotice); });
   var cur = c.current;
   if (cur) {
@@ -820,6 +828,15 @@ function statusCard(it){
     '<span class="tag ' + it.status + '">' + tag + '</span></div>' + bars + lbls + box + '</article>';
 }
 
+// 상단 공지 (서버 설정 NOTICE_*, 기간이 지나면 서버가 보내지 않음)
+function noticeHtml(){
+  var n = CFG.notice;
+  if (!n || !n.title) return '';
+  return '<section class="notice-bar" role="note">' +
+    '<span class="ico"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4v5M8 11.5v.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>' +
+    '<div><b>' + esc(n.title) + '</b>' + (n.text ? '<p>' + esc(n.text) + '</p>' : '') + '</div></section>';
+}
+
 function renderStatus(res){
   // 상태별로 묶어서 보여주기 (서버에서 입금 대기 → 출고 준비 → 출고 완료 순으로 정렬됨)
   var html = '', prev = null;
@@ -840,6 +857,7 @@ function renderStatus(res){
     '<button class="back" type="button" aria-label="조회 화면으로 돌아가기" onclick="showView(\'lookup\')"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4l-7 7 7 7" stroke="#2A2118" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
     '<div style="display:flex;flex-direction:column;gap:6px"><span class="hint" style="font-size:14px">' + esc(res.name) + ' 님의 주문</span>' +
       '<h1 style="font-size:28px">' + res.count + '곳 · 총 ' + res.boxes + '박스</h1></div>' +
+    noticeHtml() +
     '<section class="summary">' +
       '<div><span>주문 금액</span><b>' + won(res.amount) + '</b></div>' +
       '<div><span>입금 확인</span><b style="color:#9FD99A">' + res.paidCount + ' / ' + res.count + '곳</b></div>' +
